@@ -1,17 +1,35 @@
-# Ceci Maquiagem · Link na bio
+# Ceci Maquiagem · Página de captura
 
-Página de "link na bio" da **Ceci Maquiagem: maquiagens para revenda**
-(Moda Center, Santa Cruz do Capibaribe-PE). Um arquivo só (`index.html`), leve e feito para celular.
+Página de captura da **Ceci Maquiagem (Ceci Atacado): maquiagens para revenda**,
+no Moda Center, em Santa Cruz do Capibaribe-PE. Foco: levar o visitante ao WhatsApp.
 
-![Prévia](preview.png)
+- `/`: página de captura (React + TypeScript + Tailwind + Lucide). O WhatsApp abre com a mensagem "Olá, vim do Google!…".
+- `/links`: página de link na bio do Instagram. O WhatsApp abre com a mensagem "Vim pelo Instagram…".
 
-## Arquivos
-- `index.html`: a página
-- `logo.png`: símbolo da logo (foto de perfil redonda)
-- `logo-completa.png`: logo completa
+## Rodar localmente
+```bash
+npm install
+npm run dev
+```
 
-## Pixel do Meta (opcional)
-Ative o bloco comentado no `<head>` do `index.html` com o ID do seu pixel. Cada botão envia um evento `Clique_<nome>` e o WhatsApp também envia `Contact`.
+## Publicar na Vercel
+Na Vercel: Add New → Project → importe este repositório → Deploy. A Vercel reconhece o Vite sozinha.
 
-## Colocar no ar (GitHub Pages, grátis)
-Settings → Pages → escolha a branch e a pasta `/ (root)` → Save. O link fica `https://gabrielpalmeirense2018-png.github.io/cecimaquiagem/`.
+## Onde mudar as coisas
+| O quê | Arquivo |
+|---|---|
+| WhatsApp e mensagem | `src/lib/whatsapp.ts` |
+| Endereço, Instagram, Maps | `src/config/site.ts` |
+| Meta Pixel (desligado) | `src/config/tracking.ts` |
+| Eventos e UTMs | `src/lib/analytics.ts` |
+| Cores e fontes | `tailwind.config.js` |
+| Fotos (WebP) | `public/images/` |
+| Créditos Click Digital | `src/components/ClickDigitalCredits.tsx` (falta o código oficial) |
+
+### Ativar o Meta Pixel
+1. Em `src/config/tracking.ts`, coloque o ID em `metaPixelId` e mude `metaPixelEnabled` para `true`.
+2. O Pixel só dispara para quem consentiu, ou seja, quem tem `localStorage['ceci_tracking_consent'] === 'granted'`.
+   Esse valor precisa ser gravado por um aviso de cookies ou consentimento, que ainda não existe na página.
+
+Eventos: `PageView`, `Contact` (cliques no WhatsApp, com `channel` e `button_location`), `InstagramClick` e `MapClick`.
+Os parâmetros UTM da URL são guardados durante a sessão e enviados junto com os eventos.

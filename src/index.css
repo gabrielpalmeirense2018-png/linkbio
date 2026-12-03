@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    /* espaço para a barra fixa mobile não cobrir o rodapé */
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) { body { padding-bottom: 0; } }
+  :focus-visible { outline: 3px solid #C9A227; outline-offset: 3px; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-primary sm:text-[13px]; }
+  .section-title { @apply font-serif text-[26px] font-bold leading-tight text-ink sm:text-[30px] lg:text-[40px]; }
+  .focus-ring { @apply focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold; }
+
+  /* Verde oficial do WhatsApp com camada escura para contraste AA do texto branco */
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-xl font-semibold text-white transition duration-200;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 8px 22px -10px rgba(18, 140, 126, 0.8);
+  }
+  .btn-whatsapp:hover { background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, #25D366, #128C7E); transform: translateY(-1px); }
+  .btn-whatsapp:active { transform: translateY(0); }
+
+  .btn-outline {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border-2 border-primary bg-white px-6 text-[15px] font-semibold text-primary transition duration-200 hover:bg-primary hover:text-white active:bg-primary-dark;
+  }
+
+  .wa-icon { @apply inline-flex shrink-0; }
+  .wa-icon svg { width: 1em; height: 1em; }
+}
+
+/* Pulsação discreta e limitada, apenas no CTA da Hero */
+@keyframes cta-pulse {
+  0%, 100% { box-shadow: 0 8px 22px -10px rgba(18, 140, 126, 0.8), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  50% { box-shadow: 0 8px 22px -10px rgba(18, 140, 126, 0.8), 0 0 0 10px rgba(37, 211, 102, 0); }
+}
+.btn-pulse { animation: cta-pulse 2.2s ease-out 1s 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
