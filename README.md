@@ -24,7 +24,6 @@ Na Vercel: Add New → Project → importe este repositório → Deploy. A Verce
 | Eventos e UTMs | `src/lib/analytics.ts` |
 | Cores e fontes | `tailwind.config.js` |
 | Fotos (WebP) | `public/images/` |
-| Créditos Click Digital | `src/components/ClickDigitalCredits.tsx` (falta o código oficial) |
 
 ### Ativar o Meta Pixel
 1. Em `src/config/tracking.ts`, coloque o ID em `metaPixelId` e mude `metaPixelEnabled` para `true`.

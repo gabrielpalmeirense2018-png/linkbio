@@ -1,5 +1,4 @@
 import { BenefitsBar } from '../components/BenefitsBar';
-import { ClickDigitalCredits } from '../components/ClickDigitalCredits';
 import { FinalCTA } from '../components/FinalCTA';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -20,7 +19,6 @@ export default function Index() {
         <FinalCTA />
       </main>
       <Footer />
-      <ClickDigitalCredits />
       <MobileBottomBar />
     </>
   );
