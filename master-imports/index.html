@@ -154,16 +154,7 @@
     a.botao.destaque:hover, a.botao.destaque:focus-visible { box-shadow: 0 10px 30px rgba(212, 165, 55, .4); }
 
     /* botões sem link ainda */
-    .botao.em-breve { opacity: .55; cursor: default; }
-    .botao.destaque.em-breve { opacity: .85; }
-    .botao.destaque .etiqueta { color: var(--navy-900); border-color: rgba(1, 6, 26, .45); }
-    .etiqueta {
-      font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-      padding: 4px 8px; border-radius: 999px;
-      color: var(--ouro-claro);
-      border: 1px solid rgba(212, 165, 55, .45);
-      flex-shrink: 0;
-    }
+    .botao.em-breve { cursor: default; }
 
     .local {
       display: inline-flex; align-items: center; gap: 8px;
@@ -213,7 +204,7 @@
       /*
         LINKS DA PÁGINA
         Para ativar um botão, preencha o campo "url".
-        Botão com "url" vazio aparece como "Em breve".
+        Botão com "url" vazio aparece normalmente, mas ainda sem clique.
       */
       const LINKS = [
         { id: 'whatsapp', destaque: true, titulo: 'Fale no WhatsApp', sub: 'Atendimento e orçamentos', url: '' },
@@ -246,7 +237,7 @@
         el.innerHTML =
           '<span class="icone" aria-hidden="true">' + ICONES[l.id] + '</span>' +
           '<span class="texto"></span>' +
-          (ativo ? SETA : '<span class="etiqueta">Em breve</span>');
+          (ativo ? SETA : '');
         const texto = el.querySelector('.texto');
         texto.textContent = l.titulo;
         const sub = document.createElement('small');
