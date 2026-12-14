@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Imports | Eletrônicos em Pedro Juan Caballero</title>
+  <meta name="description" content="Master Imports: especialistas em importação de eletrônicos em Pedro Juan Caballero, Paraguai.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Master Imports | Especialistas em importação">
+  <meta property="og:description" content="Eletrônicos importados em Pedro Juan Caballero, Paraguai. Fale com a gente!">
+  <meta property="og:image" content="og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#020a24">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-900: #01061a;
+      --navy-800: #020a24;
+      --navy-700: #06143d;
+      --navy-600: #0b1f57;
+      --ouro-claro: #f8dc86;
+      --ouro: #d4a537;
+      --ouro-escuro: #8f6618;
+      --texto: #f3ead2;
+      --texto-suave: #b9b2a0;
+      --degrade-ouro: linear-gradient(135deg, #8f6618 0%, #d4a537 30%, #f8dc86 50%, #d4a537 70%, #8f6618 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(11, 31, 87, .9) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(6, 20, 61, .8) 0%, transparent 70%),
+        var(--navy-800);
+      display: flex;
+      justify-content: center;
+      padding: 44px 18px 32px;
+      overflow-x: hidden;
+    }
+
+    /* brilho dourado suave no topo, como o reflexo da logo */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px; left: 50%;
+      width: 420px; height: 240px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(248, 220, 134, .14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container { position: relative; width: 100%; max-width: 440px; text-align: center; }
+
+    .avatar {
+      width: 128px; height: 128px;
+      margin: 0 auto 18px;
+      padding: 3px;
+      border-radius: 50%;
+      background: var(--degrade-ouro);
+      box-shadow: 0 0 0 6px rgba(212, 165, 55, .08), 0 12px 40px rgba(212, 165, 55, .25);
+    }
+    .avatar img {
+      display: block;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 3px solid var(--navy-900);
+      object-fit: cover;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      line-height: 1.1;
+      background: var(--degrade-ouro);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .slogan {
+      font-family: 'Great Vibes', cursive;
+      font-size: 27px;
+      color: var(--ouro);
+      margin-top: 2px;
+    }
+
+    .divisor {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 14px auto 16px;
+      max-width: 260px;
+    }
+    .divisor span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
+    .divisor span:last-child { background: linear-gradient(90deg, var(--ouro), transparent); }
+    .divisor svg { width: 18px; height: 18px; color: var(--ouro); flex-shrink: 0; }
+
+    .bio { font-size: 14px; line-height: 1.65; color: var(--texto-suave); margin-bottom: 26px; }
+    .bio strong { color: var(--texto); font-weight: 500; }
+
+    .links { display: flex; flex-direction: column; gap: 14px; }
+
+    .botao {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      min-height: 64px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--texto);
+      background: linear-gradient(180deg, rgba(11, 31, 87, .55), rgba(6, 20, 61, .55));
+      border: 1px solid rgba(212, 165, 55, .35);
+      box-shadow: inset 0 1px 0 rgba(248, 220, 134, .08), 0 6px 18px rgba(0, 0, 0, .3);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    a.botao:hover, a.botao:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--ouro-claro);
+      box-shadow: inset 0 1px 0 rgba(248, 220, 134, .12), 0 10px 26px rgba(212, 165, 55, .18);
+      outline: none;
+    }
+    .icone {
+      display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(212, 165, 55, .12);
+      border: 1px solid rgba(212, 165, 55, .3);
+      flex-shrink: 0;
+    }
+    .icone svg { width: 22px; height: 22px; color: var(--ouro-claro); }
+    .botao .texto { flex: 1; text-align: left; font-size: 15px; font-weight: 500; line-height: 1.3; }
+    .botao small { display: block; font-size: 12px; font-weight: 400; color: var(--texto-suave); margin-top: 2px; }
+    .seta { width: 18px; height: 18px; color: var(--ouro); flex-shrink: 0; }
+
+    /* botão principal dourado */
+    .botao.destaque {
+      background: var(--degrade-ouro);
+      border: none;
+      color: var(--navy-900);
+      font-weight: 600;
+    }
+    .botao.destaque .icone { background: rgba(1, 6, 26, .12); border-color: rgba(1, 6, 26, .2); }
+    .botao.destaque .icone svg, .botao.destaque .seta { color: var(--navy-900); }
+    .botao.destaque small { color: rgba(1, 6, 26, .75); }
+    a.botao.destaque:hover, a.botao.destaque:focus-visible { box-shadow: 0 10px 30px rgba(212, 165, 55, .4); }
+
+    /* botões sem link ainda */
+    .botao.em-breve { opacity: .55; cursor: default; }
+    .botao.destaque.em-breve { opacity: .85; }
+    .botao.destaque .etiqueta { color: var(--navy-900); border-color: rgba(1, 6, 26, .45); }
+    .etiqueta {
+      font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 999px;
+      color: var(--ouro-claro);
+      border: 1px solid rgba(212, 165, 55, .45);
+      flex-shrink: 0;
+    }
+
+    .local {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 28px;
+      font-size: 13px; color: var(--texto-suave);
+    }
+    .local svg { width: 16px; height: 16px; color: var(--ouro); }
+
+    footer { margin-top: 18px; font-size: 12px; color: rgba(185, 178, 160, .6); }
+
+    :focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .botao { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="avatar">
+      <img src="logo-mi.webp" alt="Logo Master Imports" width="400" height="400">
+    </div>
+
+    <h1>Master Imports</h1>
+    <p class="slogan">Especialistas em importação</p>
+
+    <div class="divisor" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span></span>
+    </div>
+
+    <p class="bio">
+      <strong>Eletrônicos importados</strong><br>
+      Pedro Juan Caballero · Paraguai
+    </p>
+
+    <!-- Os botões são montados pelo script abaixo, a partir da lista LINKS. -->
+    <nav class="links" id="links" aria-label="Links da Master Imports"></nav>
+
+
+    <footer>© <span id="ano"></span> Master Imports</footer>
+  </main>
+
+  <script>
+    {
+      /*
+        LINKS DA PÁGINA
+        Para ativar um botão, preencha o campo "url".
+        Botão com "url" vazio aparece como "Em breve".
+      */
+      const LINKS = [
+        { id: 'whatsapp', destaque: true, titulo: 'Fale no WhatsApp', sub: 'Atendimento e orçamentos', url: '' },
+        { id: 'instagram', titulo: 'Instagram', sub: '@master_imports_pjc', url: 'https://www.instagram.com/master_imports_pjc/' },
+        { id: 'catalogo', titulo: 'Catálogo de produtos', sub: 'Veja os eletrônicos disponíveis', url: '' },
+        { id: 'local', titulo: 'Como chegar na loja', sub: 'Pedro Juan Caballero · PY', url: '' },
+      ];
+
+      const ICONES = {
+        whatsapp: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>',
+        instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+        catalogo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+        local: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      };
+      const SETA = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
+      const nav = document.getElementById('links');
+      LINKS.forEach((l) => {
+        const ativo = Boolean(l.url);
+        const el = document.createElement(ativo ? 'a' : 'div');
+        el.className = 'botao' + (l.destaque ? ' destaque' : '') + (ativo ? '' : ' em-breve');
+        if (ativo) {
+          el.href = l.url;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.dataset.evento = l.id;
+        } else {
+          el.setAttribute('aria-disabled', 'true');
+        }
+        el.innerHTML =
+          '<span class="icone" aria-hidden="true">' + ICONES[l.id] + '</span>' +
+          '<span class="texto"></span>' +
+          (ativo ? SETA : '<span class="etiqueta">Em breve</span>');
+        const texto = el.querySelector('.texto');
+        texto.textContent = l.titulo;
+        const sub = document.createElement('small');
+        sub.textContent = l.sub;
+        texto.appendChild(sub);
+        nav.appendChild(el);
+      });
+
+      document.getElementById('ano').textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
